@@ -84,6 +84,16 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "Docker Hub images keep the 2-day soak for minor/patch: Docker Hub is the one registry Renovate reads a release date from (tag_last_pushed), so the wait ends there. Overrides the opt-out above (last-match-wins); automerge:true is still inherited. Matches a name that starts with a Docker Hub host (docker.io, index.docker.io, registry-1.docker.io) or whose first path segment is not a host (no dot, no colon, not localhost), e.g. nginx or org/image. Any other registry keeps the opt-out, so one that is not listed here cannot stall. mirror.gcr.io references that the base preset's registryAliases resolve to docker.io are looked up on Docker Hub, have a date and wait too.",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchPackageNames": [
+        "/^(?:(?:index\\.|registry-1\\.)?docker\\.io/|[^/.:]+(?:/|$))/",
+        "!localhost/**"
+      ],
+      "minimumReleaseAge": "2 days"
+    },
+    {
       "description": "Auto-merge digest and pin updates — CI-gated, deliberately NO minimumReleaseAge: mutable-tag digest bumps reset the age clock on every upstream rebuild and GHCR often has no per-digest timestamp, so an age gate leaves digest PRs pending forever (talos-cluster had 11 pending up to 19 days).",
       "matchUpdateTypes": ["digest", "pin", "pinDigest"],
       "automerge": true,
