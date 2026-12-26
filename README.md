@@ -145,7 +145,9 @@ If house behaviour needs to change, **change it here**. Every repository picks i
 
 - **`minimumReleaseAge` is a permanent block on GHCR/quay**, not a soak. Those
   registries expose no reliable release timestamp, so the gate never turns green.
-  The preset opts the `docker` datasource out for this reason; `helm` keeps the
+  The preset opts the `docker` datasource out for this reason, then gives Docker
+  Hub images their two-day soak back, because Docker Hub does give a release date.
+  Images from every other registry merge without a wait. `helm` keeps the
   soak because `index.yaml` carries a real `created` timestamp that expires.
 - **`automergeType: "branch"` cannot be gated by any check**, including an AI
   review, because it never opens a PR. It is also incompatible with a
