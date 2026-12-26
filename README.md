@@ -44,6 +44,11 @@ House additions on top:
 `major` updates never match an automerge rule, so their PRs open as normal
 but always wait for a manual merge.
 
+One update type waits first: a `digest` update of a third-party GitHub Action
+means that an existing tag now points to another commit, so it needs one tick on
+the repository's Dependency Dashboard. After the tick it opens its PR and
+auto-merges on green like the rest.
+
 Because `platformAutomerge` is `false`, Renovate self-gates on CI and
 self-merges — no branch-protection ruleset is required, and a repository with no CI
 checks at all never auto-merges.
