@@ -49,6 +49,11 @@ means that an existing tag now points to another commit, so it needs one tick on
 the repository's Dependency Dashboard. After the tick it opens its PR and
 auto-merges on green like the rest.
 
+An update of the `home-operations/renovate-presets` base preset waits for the
+same tick, whatever its type: a new release changes the update rules of every
+repository that extends this one, so it is read first. After the tick it opens
+its PR and auto-merges on green.
+
 Because `platformAutomerge` is `false`, Renovate self-gates on CI and
 self-merges — no branch-protection ruleset is required, and a repository with no CI
 checks at all never auto-merges.
@@ -161,7 +166,7 @@ If house behaviour needs to change, **change it here**. Every repository picks i
 
 - **This repository → home-operations:** the `home-operations/renovate-presets` pin in
   `default.json` is auto-bumped by the self-update `customManager` in
-  [`.renovaterc.json5`](./.renovaterc.json5). Renovate opens a PR here whenever a
-  new release ships.
+  [`.renovaterc.json5`](./.renovaterc.json5). When a new release ships, Renovate
+  lists it on the Dependency Dashboard and opens the PR here after the tick.
 - **Consumer repositories → this repository:** they extend `github>LukeEvansTech/renovate-config`
   (tracking `main`), so they pick up changes here automatically with nothing to bump.
