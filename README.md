@@ -52,7 +52,8 @@ auto-merges on green like the rest.
 An update of the `home-operations/renovate-presets` base preset waits for the
 same tick, whatever its type: a new release changes the update rules of every
 repository that extends this one, so it is read first. After the tick it opens
-its PR and auto-merges on green.
+its PR. Major releases need a manual merge. Other eligible updates auto-merge
+on green.
 
 Because `platformAutomerge` is `false`, Renovate self-gates on CI and
 self-merges — no branch-protection ruleset is required, and a repository with no CI
