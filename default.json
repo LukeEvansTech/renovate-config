@@ -104,6 +104,8 @@
     {
       "description": "A digest update of an action means that an existing tag now points to another commit; it waits for a tick on the dependency dashboard. After the tick it goes on as before (PR, CI, automerge), because automerge:true is inherited from the rule above. Versioned action bumps and pin/pinDigest do not wait, and neither do digest updates of the LukeEvansTech and codelooks-com repos, which stay fully automatic.",
       "matchManagers": ["github-actions"],
+      "groupName": null,
+      "branchTopic": "{{{depNameSanitized}}}-digest-{{{newDigest}}}",
       "matchUpdateTypes": ["digest"],
       "matchPackageNames": ["!LukeEvansTech/**", "!codelooks-com/**"],
       "dependencyDashboardApproval": true
