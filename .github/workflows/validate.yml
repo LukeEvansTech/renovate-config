@@ -33,7 +33,9 @@ jobs:
 
       # --no-global: named files are otherwise checked as self-hosted settings, not presets.
       - name: Validate the presets and this repository's config
-        run: >-
-          npx --yes --package "renovate@${RENOVATE_VERSION}" --
-          renovate-config-validator --strict --no-global
-          default.json terraform-plan-gated.json .renovaterc.json5
+        run: |
+          npx --yes --package "renovate@${RENOVATE_VERSION}" -- sh -ec '
+            renovate-config-validator --strict --no-global \
+              default.json terraform-plan-gated.json .renovaterc.json5
+            node tests/preset.mjs "$(command -v renovate)"
+          '

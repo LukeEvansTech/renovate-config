@@ -4,18 +4,14 @@
   // Dogfood our own shared preset (resolves to default.json in this repo).
   extends: ["local>LukeEvansTech/renovate-config"],
 
-  // Keep the home-operations/renovate-presets pin in default.json up to date.
-  // Renovate doesn't track preset `extends` references natively, so this regex
-  // manager treats the pinned tag as a github-releases dependency and raises a
-  // PR whenever a new renovate-presets release ships. This lives only here (the
-  // central repo); consumer repos track this repo's main branch and inherit
-  // updates automatically, so they need no self-update manager of their own.
+  // Read the release from the description and the commit from the first preset.
+  // Renovate replaces both within the same match.
   customManagers: [
     {
       customType: "regex",
       managerFilePatterns: ["/^default\\.json$/"],
       matchStrings: [
-        "github>home-operations/renovate-presets#(?<currentValue>[^\"']+)",
+        'Upstream version (?<currentValue>\\d+\\.\\d+\\.\\d+)"\\s*,\\s*"extends"\\s*:\\s*\\[\\s*"github>home-operations/renovate-presets#(?<currentDigest>[a-f0-9]{40})"',
       ],
       depNameTemplate: "home-operations/renovate-presets",
       datasourceTemplate: "github-releases",
