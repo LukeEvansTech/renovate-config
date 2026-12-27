@@ -1,8 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "LukeEvansTech shared Renovate config — home-operations/renovate-presets plus house defaults. Consume it from any repo with: extends: [\"github>LukeEvansTech/renovate-config\"].",
+  "description": "Shared Renovate settings based on home-operations/renovate-presets. Upstream version 12.0.0",
   "extends": [
-    "github>home-operations/renovate-presets#12.0.0",
+    "github>home-operations/renovate-presets#84ad586142fe0b6b80d69449c451cb53f9d549b2",
     "docker:pinDigests",
     ":timezone(Europe/London)"
   ],
@@ -150,6 +150,13 @@
       "matchManagers": ["mise"],
       "matchDepNames": ["1password-cli"],
       "enabled": false
+    },
+    {
+      "description": "Track the commit as well as the release for the preset managers.",
+      "matchManagers": ["custom.regex"],
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["home-operations/renovate-presets"],
+      "pinDigests": true
     },
     {
       "description": "The home-operations/renovate-presets base preset is update policy for every repository that extends this one, so a new release is read before it is taken: every update of it, whatever its type, waits for a tick on the dependency dashboard. After the tick it goes on as before (PR, CI, automerge). No matchUpdateTypes on purpose, so a digest or pin update of it waits too. Kept last so that no later rule undoes it (last-match-wins).",

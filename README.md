@@ -164,9 +164,10 @@ If house behaviour needs to change, **change it here**. Every repository picks i
 
 ## How updates flow
 
-- **This repository → home-operations:** the `home-operations/renovate-presets` pin in
-  `default.json` is auto-bumped by the self-update `customManager` in
-  [`.renovaterc.json5`](./.renovaterc.json5). When a new release ships, Renovate
-  lists it on the Dependency Dashboard and opens the PR here after the tick.
+- **This repository → home-operations** uses a full commit in the first
+  `extends` entry of `default.json`. Keep the release number at the end of
+  the description directly above it. The regex manager in
+  [`.renovaterc.json5`](./.renovaterc.json5) tracks both together. A release
+  change or a new commit for the same release waits for dashboard approval.
 - **Consumer repositories → this repository:** they extend `github>LukeEvansTech/renovate-config`
   (tracking `main`), so they pick up changes here automatically with nothing to bump.
