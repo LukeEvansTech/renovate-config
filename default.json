@@ -78,6 +78,12 @@
       "minimumReleaseAge": "2 days"
     },
     {
+      "description": "Charts from an HTTP Helm repository need a manual merge. The release date in index.yaml is set by the chart's publisher, so the PR opens after the 2-day soak above and a person decides. OCI charts use the docker datasource and do not match.",
+      "matchDatasources": ["helm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": false
+    },
+    {
       "description": "Container images (docker datasource) opt out of the soak for minor/patch: GHCR/quay and most non-Docker-Hub registries expose no reliable release timestamp, so minimumReleaseAge never turns green and versioned bumps stall indefinitely (truenas-apps node-exporter/doco-cd sat pending 9-17 days). Every image is digest-pinned via docker:pinDigests and CI still gates the PR merge, so this reuses the same trust model the digest/pin rule already relies on. Overrides the 2-day soak above (last-match-wins); automerge:true is inherited from that rule.",
       "matchDatasources": ["docker"],
       "matchUpdateTypes": ["minor", "patch"],
