@@ -55,6 +55,10 @@ repository that extends this one, so it is read first. After the tick it opens
 its PR. Major releases need a manual merge. Other eligible updates auto-merge
 on green.
 
+`minor` and `patch` updates of charts from an HTTP Helm repository need a manual
+merge: the PR opens after the two-day wait and a person decides. OCI charts are
+container images to Renovate and keep auto-merging.
+
 Because `platformAutomerge` is `false`, Renovate self-gates on CI and
 self-merges — no branch-protection ruleset is required, and a repository with no CI
 checks at all never auto-merges.
@@ -154,7 +158,8 @@ If house behaviour needs to change, **change it here**. Every repository picks i
   The preset opts the `docker` datasource out for this reason, then gives Docker
   Hub images their two-day soak back, because Docker Hub does give a release date.
   Images from every other registry merge without a wait. `helm` keeps the
-  soak because `index.yaml` carries a real `created` timestamp that expires.
+  soak because `index.yaml` carries a `created` timestamp that expires. The
+  chart's publisher sets that value, so a person merges `helm` updates.
 - **`automergeType: "branch"` cannot be gated by any check**, including an AI
   review, because it never opens a PR. It is also incompatible with a
   `pull_request` branch-protection rule, failing with _"Unknown error when
