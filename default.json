@@ -10,6 +10,7 @@
   "reviewers": ["github-copilot[bot]"],
   "reviewersSampleSize": 1,
   "suppressNotifications": ["prEditedNotification", "prIgnoreNotification"],
+  "prHeader": "",
   "labels": ["dependencies"],
   "vulnerabilityAlerts": {
     "enabled": true,

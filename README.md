@@ -37,6 +37,8 @@ House additions on top:
 - GitHub Copilot requested as reviewer on every PR
 - `dependencies` label, security labelling for vulnerability alerts
 - Quieter dashboard notifications
+- No Mend announcements at the top of PRs (`prHeader: ""` overrides the hosted app's
+  header; the dependency dashboard still shows them)
 
 **Automerge is broad, and gated on CI.** By default a `minor`, `patch`, `digest`
 or `pin` update auto-merges once checks are green, as a CI-gated PR merge
