@@ -38,11 +38,19 @@ House additions on top:
 - `dependencies` label, security labelling for vulnerability alerts
 - Quieter dashboard notifications
 
-**Automerge is broad, and gated on CI.** Every `minor`, `patch`, `digest` and
-`pin` auto-merges once checks are green, as a CI-gated PR merge
+**Automerge is broad, and gated on CI.** By default a `minor`, `patch`, `digest`
+or `pin` update auto-merges once checks are green, as a CI-gated PR merge
 (`automergeType: "pr"`, `platformAutomerge: false`, `ignoreTests: false`).
-`major` updates never match an automerge rule, so their PRs open as normal
-but always wait for a manual merge.
+
+These updates never auto-merge. Their PRs open as normal, turn green, and wait
+for a manual merge:
+
+- Every `major` update: no automerge rule matches it.
+- Every update of the `terraform`, `terraform-version`, `terragrunt` and
+  `terragrunt-version` managers, unless the repository adds the
+  [plan-gated opt-in](#opt-in-plan-gated-terraform-automerge).
+- Every update of a container image with `doco-cd` in its name, grouped into one
+  PR.
 
 One update type waits first: a `digest` update of a third-party GitHub Action
 means that an existing tag now points to another commit, so it needs one tick on
@@ -65,8 +73,11 @@ checks at all never auto-merges.
 
 ## Rolling this out to a new repository
 
-The model is a **denylist**: the preset auto-merges everything on green, and each
-repository names only what must stay human-reviewed.
+The model is a **denylist**: the preset auto-merges on green, except for the
+manual merges listed under [What it does](#what-it-does), and each repository
+names only what else must stay human-reviewed. In a Terraform repository, green
+provider, module and version PRs wait for you until you add the
+[plan-gated opt-in](#opt-in-plan-gated-terraform-automerge).
 
 ```json5
 {
