@@ -37,6 +37,8 @@ House additions on top:
 - GitHub Copilot requested as reviewer on every PR
 - `dependencies` label, security labelling for vulnerability alerts
 - Quieter dashboard notifications
+- No Mend announcements at the top of PRs (`prHeader: ""` overrides the hosted app's
+  header; the dependency dashboard still shows them)
 
 **Automerge is broad, and gated on CI.** By default a `minor`, `patch`, `digest`
 or `pin` update auto-merges once checks are green, as a CI-gated PR merge
@@ -183,7 +185,7 @@ If house behaviour needs to change, **change it here**. Every repository picks i
 
 - **This repository → home-operations** uses a full commit in the first
   `extends` entry of `default.json`. Keep the release number at the end of
-  the description directly above it. The regex manager in
+  the description directly above it. The regular expression manager in
   [`.renovaterc.json5`](./.renovaterc.json5) tracks both together. A release
   change or a new commit for the same release waits for dashboard approval.
 - **Consumer repositories → this repository:** they extend `github>LukeEvansTech/renovate-config`
