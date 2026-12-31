@@ -110,6 +110,13 @@ to `main` applies. The `terraform-plan-gated` preset turns automerge back on for
 their `minor`, `patch`, `digest`, `pin`, `pinDigest` and `lockFileMaintenance`
 updates (never `major`), as the same CI-gated PR merge as everything else.
 
+Each of these updates first needs one tick on the repository's Dependency
+Dashboard. The new provider or module takes part in its own plan, so a no-op
+plan does not show that its code is safe, and CI runs that code as soon as a
+pull request exists. Before the tick there is no branch and no run. After it the
+update opens its PR and merges by itself on a no-op plan. A later version gets a
+new branch and needs its own tick.
+
 It is safe **only** where CI posts a `terraform/plan-noop` commit status on
 every pull request that changes Terraform: `success` when the plan has no
 changes, `pending` for anything else. With `platformAutomerge: false`, Renovate

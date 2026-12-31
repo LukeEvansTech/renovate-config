@@ -1,9 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Opt-in: let Renovate auto-merge Terraform/Terragrunt minor, patch, digest, pin and lock file updates when the plan is a no-op. Safe ONLY in a repository whose CI posts a terraform/plan-noop commit status on every pull request that changes Terraform (success for a plan with no changes, pending otherwise). With platformAutomerge false, Renovate merges only once every status is green, so a pending plan holds the PR for a person. A repository without that status has nothing holding a plan that changes infrastructure. Extend it after the base preset and before any local protected denylist, so the denylist still wins: extends: [\"github>LukeEvansTech/renovate-config\", \"github>LukeEvansTech/renovate-config:terraform-plan-gated\"].",
+  "description": "Opt-in: let Renovate auto-merge Terraform/Terragrunt minor, patch, digest, pin and lock file updates after one tick on the dependency dashboard, when the plan is a no-op. Safe ONLY in a repository whose CI posts a terraform/plan-noop commit status on every pull request that changes Terraform (success for a plan with no changes, pending otherwise). With platformAutomerge false, Renovate merges only once every status is green, so a pending plan holds the PR for a person. A repository without that status has nothing holding a plan that changes infrastructure. Extend it after the base preset and before any local protected denylist, so the denylist still wins: extends: [\"github>LukeEvansTech/renovate-config\", \"github>LukeEvansTech/renovate-config:terraform-plan-gated\"].",
   "packageRules": [
     {
-      "description": "Plan-gated Terraform automerge. Overrides the base preset's automerge:false for these managers (last-match-wins). Majors stay manual: they never match here. rebaseWhen overrides the base preset's conflicted: a terraform/plan-noop success holds only for the main it was planned against, so once main moves Renovate rebases the branch and CI plans again before it may merge. Without it, a no-op status from an older base could merge after main moved, and CD would apply a combination nobody planned.",
+      "description": "Plan-gated Terraform automerge. Overrides the base preset's automerge:false for these managers (last-match-wins). Majors stay manual: they never match here. rebaseWhen overrides the base preset's conflicted: a terraform/plan-noop success holds only for the main it was planned against, so once main moves Renovate rebases the branch and CI plans again before it may merge. Without it, a no-op status from an older base could merge after main moved, and CD would apply a combination nobody planned. dependencyDashboardApproval: the new provider or module takes part in its own plan, so a no-op does not vet its code. Nothing runs until a person ticks the update; after that it goes on by itself.",
       "matchManagers": [
         "terraform",
         "terraform-version",
@@ -22,7 +22,20 @@
       "automergeType": "pr",
       "platformAutomerge": false,
       "ignoreTests": false,
-      "rebaseWhen": "behind-base-branch"
+      "rebaseWhen": "behind-base-branch",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Renovate records a tick by branch name. With the version in the name and grouping off, a later version gets a new branch and needs its own tick. newVersion comes first because newValue stays the same when only the lock file moves. lockFileMaintenance is left out: it has no version, and its branch has a name of its own.",
+      "matchManagers": [
+        "terraform",
+        "terraform-version",
+        "terragrunt",
+        "terragrunt-version"
+      ],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "groupName": null,
+      "branchTopic": "{{{depNameSanitized}}}-{{#if newVersion}}{{{newVersion}}}{{else}}{{{newValue}}}{{/if}}{{#if newDigest}}-{{{newDigest}}}{{/if}}"
     }
   ]
 }
