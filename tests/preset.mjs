@@ -88,6 +88,55 @@ try {
     const { config } = await resolveConfigPresets(JSON.parse(edited));
     assert.equal(config.dependencyDashboard.title, "Fixture");
   }
+
+  // Plan-gated updates wait for a tick per version, also behind a local hard stop.
+  const rules = (name) => JSON.parse(readFileSync(name, "utf8")).packageRules;
+  const terraform = (updateType, packageRules, extra) =>
+    applyPackageRules({
+      manager: "terraform",
+      datasource: "terraform-provider",
+      packageFile: "main.tf",
+      packageName: "hashicorp/example",
+      depName: "example",
+      depNameSanitized: "example",
+      newValue: "~> 1.0",
+      updateType,
+      packageRules,
+      ...extra,
+    });
+  const base = rules(packageFile);
+  const gated = rules("terraform-plan-gated.json");
+  const { compile } = await load("util/template/index.js");
+  for (const updateType of [
+    "minor",
+    "patch",
+    "digest",
+    "pin",
+    "pinDigest",
+    "lockFileMaintenance",
+  ]) {
+    const plain = await terraform(updateType, base);
+    assert.equal(plain.automerge, false);
+    assert.equal(plain.dependencyDashboardApproval, undefined);
+    const branches = [];
+    for (const newVersion of ["1.0.1", "1.0.2"]) {
+      const upgrade = await terraform(updateType, [...base, ...gated], {
+        newVersion,
+      });
+      assert.equal(upgrade.automerge, true);
+      assert.equal(upgrade.dependencyDashboardApproval, true);
+      if (updateType === "lockFileMaintenance") {
+        assert.equal(upgrade.branchTopic, undefined);
+      } else {
+        assert.equal(upgrade.groupName, null);
+        branches.push(compile(upgrade.branchTopic, upgrade));
+      }
+    }
+    assert.equal(new Set(branches).size, branches.length);
+  }
+  const major = await terraform("major", [...base, ...gated]);
+  assert.equal(major.automerge, false);
+  assert.equal(major.dependencyDashboardApproval, undefined);
 } finally {
   rmSync(localDir, { recursive: true, force: true });
 }
